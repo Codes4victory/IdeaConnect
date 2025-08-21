@@ -16,7 +16,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       res.json(posts);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch posts" });
+      res.status(500).json({ message: "Fehler beim Laden der Beiträge" });
     }
   });
 
@@ -25,11 +25,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const post = await storage.getPost(req.params.id);
       if (!post) {
-        return res.status(404).json({ message: "Post not found" });
+        return res.status(404).json({ message: "Beitrag nicht gefunden" });
       }
       res.json(post);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch post" });
+      res.status(500).json({ message: "Fehler beim Laden des Beitrags" });
     }
   });
 
@@ -42,11 +42,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ 
-          message: "Validation error", 
+          message: "Validierungsfehler", 
           errors: error.errors 
         });
       }
-      res.status(500).json({ message: "Failed to create post" });
+      res.status(500).json({ message: "Fehler beim Erstellen des Beitrags" });
     }
   });
 
@@ -56,17 +56,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertPostSchema.partial().parse(req.body);
       const post = await storage.updatePost(req.params.id, validatedData);
       if (!post) {
-        return res.status(404).json({ message: "Post not found" });
+        return res.status(404).json({ message: "Beitrag nicht gefunden" });
       }
       res.json(post);
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ 
-          message: "Validation error", 
+          message: "Validierungsfehler", 
           errors: error.errors 
         });
       }
-      res.status(500).json({ message: "Failed to update post" });
+      res.status(500).json({ message: "Fehler beim Aktualisieren des Beitrags" });
     }
   });
 
@@ -75,11 +75,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const success = await storage.deletePost(req.params.id);
       if (!success) {
-        return res.status(404).json({ message: "Post not found" });
+        return res.status(404).json({ message: "Beitrag nicht gefunden" });
       }
-      res.json({ message: "Post deleted successfully" });
+      res.json({ message: "Beitrag erfolgreich gelöscht" });
     } catch (error) {
-      res.status(500).json({ message: "Failed to delete post" });
+      res.status(500).json({ message: "Fehler beim Löschen des Beitrags" });
     }
   });
 

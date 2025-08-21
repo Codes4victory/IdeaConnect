@@ -15,47 +15,47 @@ export class MemStorage implements IStorage {
   constructor() {
     this.posts = new Map();
     
-    // Add some initial posts for demonstration
+    // Beispielposts für die Demonstration
     const samplePosts: Post[] = [
       {
         id: "1",
         type: "offer",
-        title: "Revolutionary Solar Panel Cleaning System",
-        description: "I've developed an automated cleaning system for solar panels that increases efficiency by 23%. Looking for manufacturing partners or investors interested in sustainable energy solutions.",
-        authorName: "Michael Chen",
-        postalCode: "94107",
+        title: "Revolutionäres Solaranlagen-Reinigungssystem",
+        description: "Ich habe ein automatisiertes Reinigungssystem für Solaranlagen entwickelt, das die Effizienz um 23% steigert. Suche Fertigungspartner oder Investoren, die an nachhaltigen Energielösungen interessiert sind.",
+        authorName: "Michael Schmidt",
+        postalCode: "10115",
         tags: "CleanTech, Solar, Innovation",
-        createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+        createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // vor 2 Stunden
       },
       {
         id: "2",
         type: "question",
-        title: "Need advice on waterproofing electronics for marine applications",
-        description: "I'm developing a navigation device for boats and need recommendations for waterproofing solutions that can withstand saltwater exposure. Any experts in marine electronics here?",
-        authorName: "Sarah Rodriguez",
-        postalCode: "33139",
-        tags: "Electronics, Marine, Waterproofing",
-        createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000), // 4 hours ago
+        title: "Benötige Rat zur Wasserdichtung von Elektronik für maritime Anwendungen",
+        description: "Ich entwickle ein Navigationsgerät für Boote und benötige Empfehlungen für wasserdichte Lösungen, die Salzwasserexposition widerstehen können. Gibt es hier Experten für Schiffselektronik?",
+        authorName: "Sarah Müller",
+        postalCode: "20095",
+        tags: "Elektronik, Marine, Wasserdichtung",
+        createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000), // vor 4 Stunden
       },
       {
         id: "3",
         type: "job",
-        title: "Seeking 3D printing specialist for custom furniture prototypes",
-        description: "Design studio looking for experienced 3D printing specialist to create prototypes for modular furniture line. Must have experience with large-scale printing and various materials. Project duration: 3-4 months.",
-        authorName: "Emma Thompson",
-        postalCode: "10001",
-        tags: "3D Printing, Furniture, Design",
-        createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000), // 6 hours ago
+        title: "Suche 3D-Druck-Spezialisten für individuelle Möbelprototypen",
+        description: "Designstudio sucht erfahrenen 3D-Druck-Spezialisten zur Erstellung von Prototypen für modulare Möbellinie. Erfahrung mit großformatigem Druck und verschiedenen Materialien erforderlich. Projektdauer: 3-4 Monate.",
+        authorName: "Emma Weber",
+        postalCode: "80331",
+        tags: "3D-Druck, Möbel, Design",
+        createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000), // vor 6 Stunden
       },
       {
         id: "4",
         type: "offer",
-        title: "Smart Urban Gardening System for Apartments",
-        description: "Developed a hydroponic system that fits in apartment balconies with automated nutrient delivery and mobile app monitoring. Perfect for urban dwellers wanting fresh produce.",
-        authorName: "David Park",
-        postalCode: "90210",
-        tags: "Agriculture, IoT, Sustainability",
-        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+        title: "Intelligentes Urban-Gardening-System für Wohnungen",
+        description: "Habe ein hydroponisches System entwickelt, das auf Wohnungsbalkone passt und automatische Nährstoffversorgung mit App-Überwachung bietet. Perfekt für Stadtbewohner, die frisches Gemüse anbauen möchten.",
+        authorName: "David Klein",
+        postalCode: "50667",
+        tags: "Landwirtschaft, IoT, Nachhaltigkeit",
+        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // vor 1 Tag
       },
     ];
 
@@ -97,6 +97,7 @@ export class MemStorage implements IStorage {
       ...insertPost,
       id,
       createdAt: new Date(),
+      tags: insertPost.tags || null,
     };
     this.posts.set(id, post);
     return post;

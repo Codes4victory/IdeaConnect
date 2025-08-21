@@ -19,10 +19,10 @@ export const insertPostSchema = createInsertSchema(posts).omit({
   createdAt: true,
 }).extend({
   type: z.enum(["offer", "question", "job"]),
-  title: z.string().min(1, "Title is required"),
-  description: z.string().min(10, "Description must be at least 10 characters"),
-  authorName: z.string().min(1, "Author name is required"),
-  postalCode: z.string().regex(/^\d{5}(-\d{4})?$/, "Please enter a valid postal code"),
+  title: z.string().min(1, "Titel ist erforderlich"),
+  description: z.string().min(10, "Beschreibung muss mindestens 10 Zeichen haben"),
+  authorName: z.string().min(1, "Autorname ist erforderlich"),
+  postalCode: z.string().regex(/^\d{5}(-\d{4})?$/, "Bitte geben Sie eine gültige Postleitzahl ein"),
   tags: z.string().optional(),
 });
 

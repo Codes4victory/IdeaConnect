@@ -27,11 +27,11 @@ export function PostDetailModal({ post, open, onOpenChange }: PostDetailModalPro
   const getPostBadge = () => {
     switch (post.type) {
       case "offer":
-        return <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">[Offer Idea]</span>;
+        return <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">[Idee Anbieten]</span>;
       case "question":
-        return <span className="bg-yellow-500 text-white px-2 py-1 rounded text-xs font-medium">[Ask Question]</span>;
+        return <span className="bg-yellow-500 text-white px-2 py-1 rounded text-xs font-medium">[Frage Stellen]</span>;
       case "job":
-        return <span className="bg-purple-500 text-white px-2 py-1 rounded text-xs font-medium">[Post Job]</span>;
+        return <span className="bg-purple-500 text-white px-2 py-1 rounded text-xs font-medium">[Job Posten]</span>;
     }
   };
 
@@ -87,30 +87,30 @@ export function PostDetailModal({ post, open, onOpenChange }: PostDetailModalPro
                 
                 {post.type === "offer" && (
                   <>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3">What I'm Looking For:</h3>
+                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Was ich suche:</h3>
                     <p className="text-slate-600 mb-6">
-                      I'm seeking partners, investors, or collaborators who are interested in this solution. 
-                      Feel free to reach out if you'd like to learn more or discuss potential opportunities.
+                      Ich suche Partner, Investoren oder Mitarbeiter, die an dieser Lösung interessiert sind. 
+                      Zögern Sie nicht, sich zu melden, wenn Sie mehr erfahren oder mögliche Chancen besprechen möchten.
                     </p>
                   </>
                 )}
 
                 {post.type === "question" && (
                   <>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Additional Context:</h3>
+                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Zusätzlicher Kontext:</h3>
                     <p className="text-slate-600 mb-6">
-                      Any advice, recommendations, or connections would be greatly appreciated. 
-                      I'm happy to provide more details about the specific requirements.
+                      Jeder Rat, Empfehlungen oder Kontakte wären sehr willkommen. 
+                      Gerne gebe ich weitere Details zu den spezifischen Anforderungen.
                     </p>
                   </>
                 )}
 
                 {post.type === "job" && (
                   <>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Requirements:</h3>
+                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Anforderungen:</h3>
                     <p className="text-slate-600 mb-6">
-                      Looking for experienced professionals with relevant skills and portfolio. 
-                      Competitive compensation and opportunity for long-term collaboration.
+                      Suche erfahrene Fachkräfte mit relevanten Fähigkeiten und Portfolio. 
+                      Wettbewerbsfähige Vergütung und Möglichkeit zur langfristigen Zusammenarbeit.
                     </p>
                   </>
                 )}
@@ -119,7 +119,7 @@ export function PostDetailModal({ post, open, onOpenChange }: PostDetailModalPro
 
             <div className="lg:col-span-1">
               <div className="bg-slate-50 rounded-lg p-6">
-                <h3 className="text-lg font-semibold text-slate-900 mb-4">Contact Information</h3>
+                <h3 className="text-lg font-semibold text-slate-900 mb-4">Kontaktinformationen</h3>
                 
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
@@ -133,8 +133,8 @@ export function PostDetailModal({ post, open, onOpenChange }: PostDetailModalPro
                         {post.authorName}
                       </div>
                       <div className="text-sm text-slate-600">
-                        {post.type === "offer" ? "Inventor & Innovator" : 
-                         post.type === "question" ? "Problem Solver" : "Hiring Manager"}
+                        {post.type === "offer" ? "Erfinder & Innovator" : 
+                         post.type === "question" ? "Problemlöser" : "Personalmanager"}
                       </div>
                     </div>
                   </div>
@@ -155,25 +155,25 @@ export function PostDetailModal({ post, open, onOpenChange }: PostDetailModalPro
                 <div className="mt-6 space-y-3">
                   <Button className="w-full" data-testid="button-contact-author">
                     <Mail className="w-4 h-4 mr-2" />
-                    Contact Author
+                    Autor kontaktieren
                   </Button>
                   <Button variant="outline" className="w-full" data-testid="button-save-post">
                     <Bookmark className="w-4 h-4 mr-2" />
-                    Save Post
+                    Beitrag speichern
                   </Button>
                 </div>
               </div>
 
               <div className="mt-6">
-                <h4 className="text-md font-semibold text-slate-900 mb-3">Similar Posts</h4>
+                <h4 className="text-md font-semibold text-slate-900 mb-3">Ähnliche Beiträge</h4>
                 <div className="space-y-3">
                   <div className="bg-white border border-slate-200 rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer">
-                    <div className="text-sm font-medium text-slate-900 mb-1">Smart Energy Management System</div>
-                    <div className="text-xs text-slate-500">94110 • 1 day ago</div>
+                    <div className="text-sm font-medium text-slate-900 mb-1">Intelligentes Energiemanagementsystem</div>
+                    <div className="text-xs text-slate-500">10115 • vor 1 Tag</div>
                   </div>
                   <div className="bg-white border border-slate-200 rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer">
-                    <div className="text-sm font-medium text-slate-900 mb-1">Green Tech Manufacturing Partnership</div>
-                    <div className="text-xs text-slate-500">94105 • 3 days ago</div>
+                    <div className="text-sm font-medium text-slate-900 mb-1">GreenTech-Fertigungspartnerschaft</div>
+                    <div className="text-xs text-slate-500">20095 • vor 3 Tagen</div>
                   </div>
                 </div>
               </div>

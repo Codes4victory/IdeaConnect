@@ -51,9 +51,9 @@ export default function Home() {
             </div>
             
             <nav className="hidden md:flex space-x-8">
-              <a href="#" className="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Browse</a>
-              <a href="#" className="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">My Posts</a>
-              <a href="#" className="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Help</a>
+              <a href="#" className="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Durchsuchen</a>
+              <a href="#" className="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Meine Beiträge</a>
+              <a href="#" className="text-slate-600 hover:text-slate-900 px-3 py-2 text-sm font-medium">Hilfe</a>
             </nav>
 
             <div className="flex items-center space-x-4">
@@ -63,7 +63,7 @@ export default function Home() {
                 data-testid="button-new-post"
               >
                 <Plus className="w-4 h-4 mr-2" />
-                New Post
+                Neuer Beitrag
               </Button>
               <div className="w-8 h-8 bg-slate-300 rounded-full flex items-center justify-center">
                 <User className="text-slate-600 text-sm" />
@@ -87,20 +87,20 @@ export default function Home() {
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 mb-8">
               <div className="flex flex-col md:flex-row items-center">
                 <div className="md:w-2/3 mb-6 md:mb-0">
-                  <h2 className="text-3xl font-bold text-slate-900 mb-4">Connect. Collaborate. Create.</h2>
-                  <p className="text-lg text-slate-600 mb-6">A place where private individuals, professionals, and companies come together to share ideas, ask questions, and post opportunities.</p>
+                  <h2 className="text-3xl font-bold text-slate-900 mb-4">Vernetzen. Zusammenarbeiten. Erschaffen.</h2>
+                  <p className="text-lg text-slate-600 mb-6">Ein Ort, an dem Privatpersonen, Fachleute und Unternehmen zusammenkommen, um Ideen zu teilen, Fragen zu stellen und Möglichkeiten zu posten.</p>
                   <div className="flex flex-wrap gap-4">
                     <div className="flex items-center text-sm text-slate-600">
                       <span className="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
-                      <span className="font-medium">[Offer Idea]</span> for inventions & solutions
+                      <span className="font-medium">[Idee Anbieten]</span> für Erfindungen & Lösungen
                     </div>
                     <div className="flex items-center text-sm text-slate-600">
                       <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                      <span className="font-medium">[Ask Question]</span> for technical challenges
+                      <span className="font-medium">[Frage Stellen]</span> für technische Herausforderungen
                     </div>
                     <div className="flex items-center text-sm text-slate-600">
                       <span className="w-3 h-3 bg-purple-500 rounded-full mr-2"></span>
-                      <span className="font-medium">[Post Job]</span> for production & development
+                      <span className="font-medium">[Job Posten]</span> für Produktion & Entwicklung
                     </div>
                   </div>
                 </div>
@@ -118,25 +118,25 @@ export default function Home() {
             <div className="grid grid-cols-3 gap-4 mb-8">
               <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-4 text-center">
                 <div className="text-2xl font-bold text-green-500" data-testid="text-ideas-count">{stats.ideas}</div>
-                <div className="text-sm text-slate-600">Ideas Shared</div>
+                <div className="text-sm text-slate-600">Geteilte Ideen</div>
               </div>
               <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-4 text-center">
                 <div className="text-2xl font-bold text-yellow-500" data-testid="text-questions-count">{stats.questions}</div>
-                <div className="text-sm text-slate-600">Questions Asked</div>
+                <div className="text-sm text-slate-600">Gestellte Fragen</div>
               </div>
               <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-4 text-center">
                 <div className="text-2xl font-bold text-purple-500" data-testid="text-jobs-count">{stats.jobs}</div>
-                <div className="text-sm text-slate-600">Jobs Posted</div>
+                <div className="text-sm text-slate-600">Gepostete Jobs</div>
               </div>
             </div>
 
             {/* Posts Feed */}
             <div className="space-y-6">
               {isLoading ? (
-                <div className="text-center py-8">Loading posts...</div>
+                <div className="text-center py-8">Lade Beiträge...</div>
               ) : posts.length === 0 ? (
                 <div className="text-center py-8 text-slate-600">
-                  No posts found matching your filters.
+                  Keine Beiträge gefunden, die Ihren Filtern entsprechen.
                 </div>
               ) : (
                 posts.map((post) => (
@@ -160,7 +160,7 @@ export default function Home() {
       <PostDetailModal 
         post={selectedPost} 
         open={!!selectedPost} 
-        onOpenChange={(open) => !open && setSelectedPost(null)} 
+        onOpenChange={(open: boolean) => !open && setSelectedPost(null)} 
       />
     </div>
   );

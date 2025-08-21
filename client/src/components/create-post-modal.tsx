@@ -43,16 +43,16 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
       toast({
-        title: "Success",
-        description: "Your post has been created successfully!",
+        title: "Erfolgreich",
+        description: "Ihr Beitrag wurde erfolgreich erstellt!",
       });
       form.reset();
       onOpenChange(false);
     },
     onError: (error) => {
       toast({
-        title: "Error",
-        description: "Failed to create post. Please try again.",
+        title: "Fehler",
+        description: "Beitrag konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
         variant: "destructive",
       });
     },
@@ -63,8 +63,8 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
   };
 
   const getFullTitle = (type: string, title: string) => {
-    const prefix = type === "offer" ? "[Offer Idea]" : 
-                  type === "question" ? "[Ask Question]" : "[Post Job]";
+    const prefix = type === "offer" ? "[Idee Anbieten]" : 
+                  type === "question" ? "[Frage Stellen]" : "[Job Posten]";
     return title ? `${prefix} ${title}` : prefix;
   };
 
@@ -75,7 +75,7 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="modal-create-post">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-slate-900">Create New Post</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-slate-900">Neuen Beitrag erstellen</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
@@ -86,7 +86,7 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-slate-700">Post Type *</FormLabel>
+                  <FormLabel className="text-sm font-medium text-slate-700">Beitragstyp *</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -100,8 +100,8 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                             <Lightbulb className="text-white" />
                           </div>
                           <div>
-                            <div className="font-medium text-slate-900">[Offer Idea]</div>
-                            <div className="text-sm text-slate-600">Share inventions, improvements, or creative solutions</div>
+                            <div className="font-medium text-slate-900">[Idee Anbieten]</div>
+                            <div className="text-sm text-slate-600">Teilen Sie Erfindungen, Verbesserungen oder kreative Lösungen</div>
                           </div>
                         </Label>
                       </div>
@@ -112,8 +112,8 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                             <HelpCircle className="text-white" />
                           </div>
                           <div>
-                            <div className="font-medium text-slate-900">[Ask Question]</div>
-                            <div className="text-sm text-slate-600">Get help with technical or craft-related challenges</div>
+                            <div className="font-medium text-slate-900">[Frage Stellen]</div>
+                            <div className="text-sm text-slate-600">Erhalten Sie Hilfe bei technischen oder handwerklichen Herausforderungen</div>
                           </div>
                         </Label>
                       </div>
@@ -124,8 +124,8 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                             <Briefcase className="text-white" />
                           </div>
                           <div>
-                            <div className="font-medium text-slate-900">[Post Job]</div>
-                            <div className="text-sm text-slate-600">Find someone for manufacturing, design, or consulting</div>
+                            <div className="font-medium text-slate-900">[Job Posten]</div>
+                            <div className="text-sm text-slate-600">Finden Sie jemanden für Fertigung, Design oder Beratung</div>
                           </div>
                         </Label>
                       </div>
@@ -138,7 +138,7 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
 
             {/* Title Preview */}
             <div className="p-3 bg-slate-50 rounded-lg border">
-              <Label className="text-sm font-medium text-slate-700">Preview:</Label>
+              <Label className="text-sm font-medium text-slate-700">Vorschau:</Label>
               <p className="text-slate-900 font-medium" data-testid="text-title-preview">
                 {getFullTitle(watchedType, watchedTitle)}
               </p>
@@ -150,15 +150,15 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Title *</FormLabel>
+                  <FormLabel>Titel *</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="Your headline will be prefixed automatically based on post type" 
+                      placeholder="Ihre Überschrift wird automatisch basierend auf dem Beitragstyp vorangestellt" 
                       {...field}
                       data-testid="input-title"
                     />
                   </FormControl>
-                  <p className="text-sm text-slate-500">Example: "Revolutionary Solar Panel Cleaning System"</p>
+                  <p className="text-sm text-slate-500">Beispiel: "Revolutionäres Solaranlagen-Reinigungssystem"</p>
                   <FormMessage />
                 </FormItem>
               )}
@@ -170,11 +170,11 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description *</FormLabel>
+                  <FormLabel>Beschreibung *</FormLabel>
                   <FormControl>
                     <Textarea 
                       rows={6}
-                      placeholder="Provide detailed information about your idea, question, or job posting..." 
+                      placeholder="Geben Sie detaillierte Informationen zu Ihrer Idee, Frage oder Stellenausschreibung an..." 
                       className="resize-none"
                       {...field}
                       data-testid="textarea-description"
@@ -192,9 +192,9 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                 name="authorName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Name *</FormLabel>
+                    <FormLabel>Ihr Name *</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} data-testid="input-author-name" />
+                      <Input placeholder="Max Mustermann" {...field} data-testid="input-author-name" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -205,11 +205,11 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                 name="postalCode"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Postal Code / ZIP *</FormLabel>
+                    <FormLabel>Postleitzahl *</FormLabel>
                     <FormControl>
-                      <Input placeholder="94105" {...field} data-testid="input-postal-code" />
+                      <Input placeholder="10115" {...field} data-testid="input-postal-code" />
                     </FormControl>
-                    <p className="text-sm text-slate-500">Helps others find local opportunities</p>
+                    <p className="text-sm text-slate-500">Hilft anderen, lokale Möglichkeiten zu finden</p>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -225,7 +225,7 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                   <FormLabel>Tags</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="solar, cleantech, innovation (separated by commas)" 
+                      placeholder="solar, cleantech, innovation (durch Kommas getrennt)" 
                       {...field} 
                       data-testid="input-tags"
                     />
@@ -237,11 +237,11 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
 
             {/* Image Upload Placeholder */}
             <div>
-              <Label className="block text-sm font-medium text-slate-700 mb-2">Images (Optional)</Label>
+              <Label className="block text-sm font-medium text-slate-700 mb-2">Bilder (Optional)</Label>
               <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-slate-400 transition-colors cursor-pointer">
                 <CloudUpload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                <div className="text-slate-600">Click to upload images or drag and drop</div>
-                <div className="text-sm text-slate-500 mt-1">PNG, JPG up to 10MB</div>
+                <div className="text-slate-600">Klicken Sie zum Hochladen von Bildern oder ziehen Sie sie hierher</div>
+                <div className="text-sm text-slate-500 mt-1">PNG, JPG bis zu 10MB</div>
               </div>
             </div>
 
@@ -253,14 +253,14 @@ export function CreatePostModal({ open, onOpenChange }: CreatePostModalProps) {
                 onClick={() => onOpenChange(false)}
                 data-testid="button-cancel"
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button 
                 type="submit" 
                 disabled={createPostMutation.isPending}
                 data-testid="button-publish"
               >
-                {createPostMutation.isPending ? "Publishing..." : "Publish Post"}
+                {createPostMutation.isPending ? "Wird veröffentlicht..." : "Beitrag veröffentlichen"}
               </Button>
             </div>
           </form>

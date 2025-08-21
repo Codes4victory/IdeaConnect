@@ -23,11 +23,11 @@ export function PostCard({ post, onClick }: PostCardProps) {
   const getPostBadge = () => {
     switch (post.type) {
       case "offer":
-        return <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">[Offer Idea]</span>;
+        return <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">[Idee Anbieten]</span>;
       case "question":
-        return <span className="bg-yellow-500 text-white px-2 py-1 rounded text-xs font-medium">[Ask Question]</span>;
+        return <span className="bg-yellow-500 text-white px-2 py-1 rounded text-xs font-medium">[Frage Stellen]</span>;
       case "job":
-        return <span className="bg-purple-500 text-white px-2 py-1 rounded text-xs font-medium">[Post Job]</span>;
+        return <span className="bg-purple-500 text-white px-2 py-1 rounded text-xs font-medium">[Job Posten]</span>;
     }
   };
 

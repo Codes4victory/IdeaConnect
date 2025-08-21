@@ -22,15 +22,15 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-8">
-      <h3 className="text-lg font-semibold text-slate-900 mb-4">Filters</h3>
+      <h3 className="text-lg font-semibold text-slate-900 mb-4">Filter</h3>
       
       {/* Search */}
       <div className="mb-6">
-        <Label className="block text-sm font-medium text-slate-700 mb-2">Search</Label>
+        <Label className="block text-sm font-medium text-slate-700 mb-2">Suchen</Label>
         <div className="relative">
           <Input 
             type="text" 
-            placeholder="Search posts..." 
+            placeholder="Beiträge suchen..." 
             value={filters.search}
             onChange={(e) => updateFilter("search", e.target.value)}
             className="pl-10"
@@ -42,7 +42,7 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
 
       {/* Post Type Filter */}
       <div className="mb-6">
-        <Label className="block text-sm font-medium text-slate-700 mb-3">Post Type</Label>
+        <Label className="block text-sm font-medium text-slate-700 mb-3">Beitragstyp</Label>
         <div className="space-y-2">
           <div className="flex items-center space-x-2">
             <Checkbox 
@@ -51,7 +51,7 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
               onCheckedChange={() => updateFilter("type", "all")}
               data-testid="checkbox-all-types"
             />
-            <Label htmlFor="all-types" className="text-sm text-slate-600">All Types</Label>
+            <Label htmlFor="all-types" className="text-sm text-slate-600">Alle Typen</Label>
           </div>
           <div className="flex items-center space-x-2">
             <Checkbox 
@@ -62,7 +62,7 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
             />
             <Label htmlFor="offer-type" className="text-sm text-slate-600 flex items-center">
               <span className="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
-              Offer Ideas
+              Ideen anbieten
             </Label>
           </div>
           <div className="flex items-center space-x-2">
@@ -74,7 +74,7 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
             />
             <Label htmlFor="question-type" className="text-sm text-slate-600 flex items-center">
               <span className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-              Ask Questions
+              Fragen stellen
             </Label>
           </div>
           <div className="flex items-center space-x-2">
@@ -86,7 +86,7 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
             />
             <Label htmlFor="job-type" className="text-sm text-slate-600 flex items-center">
               <span className="w-3 h-3 bg-purple-500 rounded-full mr-2"></span>
-              Post Jobs
+              Jobs posten
             </Label>
           </div>
         </div>
@@ -94,45 +94,45 @@ export function SidebarFilters({ filters, onFiltersChange }: SidebarFiltersProps
 
       {/* Location Filter */}
       <div className="mb-6">
-        <Label className="block text-sm font-medium text-slate-700 mb-2">Location Filter</Label>
+        <Label className="block text-sm font-medium text-slate-700 mb-2">Standortfilter</Label>
         <Input 
           type="text" 
-          placeholder="Enter postal code..." 
+          placeholder="Postleitzahl eingeben..." 
           value={filters.postalCode}
           onChange={(e) => updateFilter("postalCode", e.target.value)}
           data-testid="input-location-filter"
         />
-        <p className="text-xs text-slate-500 mt-1">Filter by proximity to postal code</p>
+        <p className="text-xs text-slate-500 mt-1">Nach Nähe zur Postleitzahl filtern</p>
       </div>
 
       {/* Location Range */}
       <div className="mb-6">
-        <Label className="block text-sm font-medium text-slate-700 mb-2">Location Range</Label>
+        <Label className="block text-sm font-medium text-slate-700 mb-2">Standortbereich</Label>
         <Select defaultValue="10">
           <SelectTrigger data-testid="select-location-range">
-            <SelectValue placeholder="Select range" />
+            <SelectValue placeholder="Bereich auswählen" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="10">Within 10 miles</SelectItem>
-            <SelectItem value="25">Within 25 miles</SelectItem>
-            <SelectItem value="50">Within 50 miles</SelectItem>
-            <SelectItem value="100">Within 100 miles</SelectItem>
-            <SelectItem value="nationwide">Nationwide</SelectItem>
+            <SelectItem value="10">Innerhalb 15 km</SelectItem>
+            <SelectItem value="25">Innerhalb 40 km</SelectItem>
+            <SelectItem value="50">Innerhalb 80 km</SelectItem>
+            <SelectItem value="100">Innerhalb 160 km</SelectItem>
+            <SelectItem value="nationwide">Deutschlandweit</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       {/* Sort Options */}
       <div>
-        <Label className="block text-sm font-medium text-slate-700 mb-2">Sort By</Label>
+        <Label className="block text-sm font-medium text-slate-700 mb-2">Sortieren nach</Label>
         <Select defaultValue="recent">
           <SelectTrigger data-testid="select-sort-by">
-            <SelectValue placeholder="Sort by" />
+            <SelectValue placeholder="Sortieren nach" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="recent">Most Recent</SelectItem>
-            <SelectItem value="relevant">Most Relevant</SelectItem>
-            <SelectItem value="nearest">Nearest Location</SelectItem>
+            <SelectItem value="recent">Neueste zuerst</SelectItem>
+            <SelectItem value="relevant">Relevanteste zuerst</SelectItem>
+            <SelectItem value="nearest">Nächster Standort</SelectItem>
           </SelectContent>
         </Select>
       </div>
